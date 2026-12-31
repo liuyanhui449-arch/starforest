@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>星露之森 · 第十三条邮路</title>
+<style>*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#071b24;color:#fff8dd;font-family:"Microsoft YaHei","PingFang SC",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}body{position:relative}button{font:inherit;border:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}button:focus-visible{outline:3px solid #fff4b6;outline-offset:5px}button:disabled{cursor:default}button:hover{filter:brightness(1.13)}button:active{filter:brightness(.94)}[hidden]{display:none!important}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}kbd{font:11px "Microsoft YaHei",sans-serif;border:1px solid #e5ecc95e;border-radius:4px;background:#102c3c7a;box-shadow:0 1px 0 #fff4bb40;padding:2px 6px;white-space:nowrap}#backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#254f4e,#081d29 70%)}#stage{position:absolute;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#497771;box-shadow:0 0 90px #0008;isolation:isolate}#world,#fx{position:absolute;inset:0;width:1280px;height:720px;display:block}#world{z-index:0}#fx{z-index:1;cursor:crosshair}#hud{position:absolute;inset:0;pointer-events:none;z-index:2}#party{position:absolute;left:27px;top:23px;display:flex;gap:13px;pointer-events:auto}.member{position:relative;display:flex;align-items:center;width:184px;height:68px;padding:0 8px 0 0;background:linear-gradient(100deg,#123949dc,#123844ae);border:1px solid #e9d69383;border-radius:38px 12px 12px 38px;box-shadow:0 4px 18px #143b4259,inset 0 1px 0 #ffffd52b;text-align:left;transition:opacity .18s,background .18s,border-color .18s;--element:#87eaff}.member#h1{--element:#dfb4ff}.member.active,.member.selected{background:linear-gradient(100deg,#2e5867f2,#244957d9);border-color:#fff2ab;box-shadow:0 0 0 2px #bba06548,0 5px 21px #153c4378}.member.active::after,.member.selected::after{content:"";position:absolute;width:7px;height:7px;left:91px;bottom:-4px;transform:rotate(45deg);background:#ffedb0;border:1px solid #8b9c78}.member.dead,.member.down{opacity:.5;filter:grayscale(.7)}.portrait{position:relative;display:block;width:68px;height:68px;overflow:hidden;flex-shrink:0;border:2px solid #e8d294;border-radius:50%;background:radial-gradient(circle at 58% 20%,#b1eff3,#467f9a 65%,#26445c);box-shadow:0 0 0 3px #183e468c}.member#h1 .portrait{background:radial-gradient(circle at 58% 20%,#e5cff2,#8563a0 65%,#373255)}.portrait canvas{width:73px;height:73px;position:absolute;bottom:-1px;left:-3px}.info{display:grid;grid-template-columns:1fr auto;gap:8px 5px;align-content:center;flex:1;padding-left:11px}.info b{font-size:17px;line-height:22px;white-space:nowrap;text-shadow:0 2px 4px #193640}.info small{font-size:11px;color:var(--element);border:1px solid currentColor;padding:1px 3px;border-radius:50%;margin-right:3px;line-height:16px}.hp{height:6px;display:block;grid-column:1/3;background:#132e3ebf;border:1px solid #0a2e3a;border-radius:5px;overflow:hidden;margin-right:2px}.hp i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#91ce94,#d7efa4);border-radius:inherit;transition:width .2s}.member>kbd{position:absolute;right:7px;top:-8px;line-height:14px;color:#f6eac2;background:#244850;padding:0 4px;font-size:10px}#wave{position:absolute;top:19px;left:50%;transform:translateX(-50%);min-width:188px;text-align:center;padding:8px 25px 9px;background:linear-gradient(90deg,#12384400,#143848c9 22%,#143848c9 78%,#12384400);text-shadow:0 2px 3px #18313c}#chapter{display:block;font-size:14px;letter-spacing:4px;font-family:"STSong","SimSun",serif;color:#fff4cf}#count{margin-top:6px;font-weight:bold;font-size:21px;letter-spacing:2px;color:#ffefb2}#count small{font-size:12px;letter-spacing:1px;font-weight:400;margin-left:8px;color:#e1eee1}#map{position:absolute;right:26px;top:82px;width:184px;height:96px;overflow:hidden;border:2px solid #efdfaaab;border-radius:10px;box-shadow:0 2px 16px #1638446e;background:linear-gradient(145deg,#34636f,#254452);background-size:100% 100%;background-position:center;opacity:.9}#mini{display:block;width:180px;height:90px}#tools{position:absolute;z-index:5;top:24px;right:27px;display:flex;gap:10px}.circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#143b48c9;border:1px solid #ead9a185;color:#fff2cc;box-shadow:0 2px 9px #183d404d;backdrop-filter:blur(8px)}.circle svg{width:21px;height:21px}.circle.off{opacity:.65}#banner{position:absolute;top:166px;left:50%;transform:translateX(-50%);font-family:"STSong","SimSun",serif;font-size:38px;font-weight:bold;letter-spacing:10px;padding:14px 70px 15px;white-space:nowrap;color:#fff2bc;text-shadow:0 2px 3px #173443,0 0 16px #123c45;background:linear-gradient(90deg,#16374400,#143745ae 24%,#143745ae 76%,#16374400);filter:drop-shadow(0 1px 0 #f3dfa94d)}#banner:empty{display:none}#note{position:absolute;top:241px;left:50%;transform:translateX(-50%);font-size:17px;letter-spacing:1.6px;padding:7px 23px;border-radius:3px;color:#fff6d4;background:#193e4bb3;box-shadow:0 1px 0 #e4d39a3b;white-space:nowrap}#note:empty{display:none}#meter{position:absolute;left:50%;bottom:23px;transform:translateX(-50%);height:57px;width:381px;display:flex;align-items:center;gap:7px;padding:0 20px 12px;background:linear-gradient(110deg,#103340e5,#204955dd);border:1px solid #dbc98c8c;border-radius:7px;box-shadow:0 4px 18px #16373b7d}#meter>svg{color:#b5eef2;width:21px;height:29px}#arrows{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;min-width:31px;text-align:center}#meter>span{font-size:12px;color:#cbded7;letter-spacing:1px}#meter>i{height:22px;width:1px;background:#c9d8a949;margin:0 10px}#meter>strong{font-family:"STSong","SimSun",serif;letter-spacing:2px;font-size:17px;white-space:nowrap;font-weight:500;color:#ffe8a3}#energy{font-size:13px;font-style:normal;color:#e6d8ad;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}.bar{position:absolute;left:18px;right:18px;bottom:10px;height:4px;background:#0d2c37;border-radius:4px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#cca95c,#fff0af);box-shadow:0 0 10px #ffe3a4;transition:width .15s}#hint{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);max-width:670px;padding:9px 22px;text-align:center;background:linear-gradient(90deg,#1a404700,#183d48d6 15%,#183d48d6 85%,#1a404700);color:#fff5cf;font-size:14px;letter-spacing:.7px;text-shadow:0 1px 2px #142d40;white-space:nowrap}#hint:empty{display:none}#quick{position:absolute;bottom:26px;left:28px;font-size:11px;line-height:26px;color:#fff9e6;text-shadow:0 2px 3px #12424a}#quick kbd{background:#183d46cf}#mobile{display:none;position:absolute;inset:0;pointer-events:none}.touch #mobile{display:block}.touch #quick,.touch .member>kbd{display:none}.touch #party{gap:17px}.touch .member{width:192px;height:73px}.touch .portrait{width:73px;height:73px}.touch .portrait canvas{width:79px;height:79px}.touch #hint{bottom:92px;max-width:540px;white-space:normal;font-size:15px;line-height:1.6}.touch #meter{bottom:20px;width:370px}.touch #tools .circle{width:45px;height:45px}#stick{position:absolute;left:64px;bottom:52px;width:150px;height:150px;border-radius:50%;border:2px solid #fff0c994;background:radial-gradient(circle,#b8d7cc22 20%,#123f4a37 70%);box-shadow:inset 0 0 0 13px #a1ccc315,0 0 0 5px #183f422b;pointer-events:auto;touch-action:none}#stick::before,#stick::after{content:"";position:absolute;left:50%;top:50%;background:#fff2d239;pointer-events:none}#stick::before{width:106px;height:1px;transform:translate(-50%,-50%)}#stick::after{width:1px;height:106px;transform:translate(-50%,-50%)}#stick>div{position:absolute;width:66px;height:66px;left:40px;top:40px;border-radius:50%;border:2px solid #f4e6bfc7;background:radial-gradient(circle at 35% 30%,#e4eee2c9,#8db1aac7 75%);box-shadow:0 4px 15px #183e4573,inset 0 1px 0 #fff;will-change:transform;z-index:1}#shoot,#dash,#change{position:absolute;display:flex;align-items:center;justify-content:center;border:2px solid #f4e4b8b8;border-radius:50%;pointer-events:auto;color:#fff1c9;box-shadow:0 4px 16px #1c444378,inset 0 0 0 6px #d2e8db1a;background:radial-gradient(circle at 38% 30%,#4b7c7be3,#204958e5);touch-action:none}#shoot{width:120px;height:120px;right:61px;bottom:62px}#shoot svg{width:59px;height:59px;stroke-width:1.3;filter:drop-shadow(0 2px 2px #173f45)}#shoot.charging,#shoot.ready{border-color:#fff2a1;box-shadow:0 0 0 6px #fff0ab37,0 0 28px #fff09d70,inset 0 0 0 6px #eae8b520}#dash,#change{width:76px;height:76px}#dash{right:211px;bottom:42px}#change{right:199px;bottom:145px;background:radial-gradient(circle at 36% 28%,#8a83b6dc,#454766e8)}#dash svg,#change svg{width:35px;height:35px}#dash>span,#change>span{position:absolute;inset:0;display:grid;place-items:center;color:#fffae7;font-size:24px;font-weight:bold;border-radius:50%;background:#203744bc;text-shadow:0 1px 3px #13313c}#dash>span:empty,#change>span:empty{display:none}#home{position:absolute;inset:0;z-index:3;background:#194b4d var(--keyart) center/cover no-repeat}#home::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#082d3a35,transparent 49%),linear-gradient(0deg,#0626376e,transparent 20%)}.start{position:absolute;z-index:2;width:374px;left:63px;top:143px;text-align:center;color:#ffefd0}.crest{display:flex;align-items:center;justify-content:center;gap:17px;color:#e8d8a0}.crest i{width:64px;height:1px;background:linear-gradient(90deg,transparent,#d6bf85)}.crest i:last-child{transform:scaleX(-1)}.crest svg{width:112px;height:54px;filter:drop-shadow(0 2px 5px #1b4e54)}h1{margin:8px -18px 0;font-family:"STSong","SimSun","Noto Serif CJK SC",serif;font-size:67px;line-height:1.42;letter-spacing:9px;font-weight:700;text-shadow:0 3px 0 #49736c,0 5px 22px #052e3a;-webkit-text-stroke:.3px #fff5d0}.latin{font-family:Georgia,"Times New Roman",serif;font-size:10px;letter-spacing:4px;color:#d9dfc4;margin:5px 0 28px}.chapter{display:flex;align-items:center;justify-content:center;gap:17px;margin-bottom:35px}.chapter b{font-family:"STSong","SimSun",serif;letter-spacing:6px;font-size:19px;font-weight:400;color:#e9e6ca}.chapter span{height:1px;width:39px;background:#d5cea787}.chapter span::after{content:"";display:block;width:4px;height:4px;background:#e2d5a3;transform:translateY(-1.5px) rotate(45deg)}.chapter span:last-child{transform:scaleX(-1)}.primary{position:relative;display:flex;align-items:center;justify-content:center;gap:27px;margin:0 auto;width:278px;min-height:56px;padding:13px 22px;border:1px solid #fff2c1;border-radius:5px;background:linear-gradient(115deg,#f1e3b5,#fff2cb 48%,#ddc38c);color:#35535a;box-shadow:0 0 0 3px #dcc89228,0 5px 18px #082d3a70,inset 0 0 0 4px #b9a66d32;font-family:"STSong","SimSun",serif;font-size:22px;font-weight:700;letter-spacing:5px;transition:filter .15s,transform .15s}.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary:active{transform:translateY(1px)}.primary svg{width:15px;height:15px;color:#60766b}.soft{display:flex;align-items:center;justify-content:center;gap:9px;margin:19px auto 0;padding:7px 16px;min-height:35px;border:1px solid #e6d8b039;border-radius:4px;background:#204a5017;font-size:14px;letter-spacing:2px;color:#e3e7cf}.soft svg{width:18px;height:18px}.version{position:absolute;z-index:2;bottom:27px;left:34px;font-size:11px;letter-spacing:2px;color:#e2e2cda6}#motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}#motes i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff4cc;box-shadow:0 0 8px #e8f2c1;animation:moteFloat 13s linear infinite;opacity:0}@keyframes moteFloat{0%{transform:translate(0,50px);opacity:0}15%,60%{opacity:.8}100%{transform:translate(68px,-190px);opacity:0}}#modal{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:#08232bb3;backdrop-filter:blur(7px)}.panel{position:relative;width:598px;padding:24px 42px 28px;border:1px solid #e9d6a17d;border-radius:12px;background:linear-gradient(145deg,#294c54f5,#173b49f7 80%);box-shadow:0 18px 90px #001f3299,inset 0 0 0 5px #dbc58c13}.panel::before{content:"";position:absolute;inset:12px;border:1px solid #e0d19a26;border-radius:6px;pointer-events:none}.panel .crest{gap:16px}.panel .crest svg{width:23px;height:23px}.panel .crest i{width:77px}.panel h2{font-size:30px;font-family:"STSong","SimSun",serif;letter-spacing:5px;font-weight:500;color:#ffefbb;text-align:center;margin:14px 0 24px}#guideBody{display:grid;gap:16px;margin-bottom:26px}#guideBody>div{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;font-size:14px;line-height:1.65}#guideBody b{color:#ffedb9;letter-spacing:1px;padding-top:1px;font-weight:500}#guideBody span{color:#cee0de}.panel .primary{height:48px;min-height:48px;font-size:18px;width:250px}.panel .soft{display:inline-flex;margin:16px 9px 0;background:#1538465e;border-color:#d9cea653;min-width:120px;font-size:13px}.panel #choices{text-align:center}#results{margin:18px 0 28px;text-align:center;color:#d5e5df;line-height:1.8}#results .summary{font-size:16px;color:#f5e8bc;margin-bottom:20px}#results .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#results .stat,#results .stats>div{display:flex;flex-direction:column;gap:5px;padding:12px 7px;border-top:1px solid #dbc99740;border-bottom:1px solid #dbc99740;background:#153c4726;font-size:12px;color:#c7d9d1}#results strong,#results .stat b,#results .stats b{display:block;font:28px Georgia,serif;color:#fff1bd}#results small{display:block;font-size:12px;color:#bbd2ca;margin-top:18px}#loader{position:absolute;inset:0;z-index:10;background:radial-gradient(ellipse,#1f5156,#0d2d3d);display:flex;align-items:center;justify-content:center;gap:16px;font-size:17px;letter-spacing:3px;color:#f7eac1}#loader svg{width:31px;height:31px;animation:loaderSpin 5s linear infinite}#loader.error svg{animation:none}#loader.error{padding:100px;text-align:center;line-height:1.8}@keyframes loaderSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#motes i,#loader svg{animation:none}.primary{transition:none}}
+/* State hooks used by the game controller. */
+/* Adventure UI */
+#home{background-color:#123d46;background-size:cover;background-position:center}
+#home .start{top:105px}
+#home h1{margin-bottom:8px}
+#home .chapter{margin-bottom:25px}
+.homeLinks{display:flex;justify-content:center;gap:12px;margin-top:15px}
+.homeLinks .soft{margin:0;padding:8px 14px}
+#home #guide{margin-top:14px}
+#home #continue{margin-top:13px;color:#fff0ad;border-color:#dfd38c70;background:#254e5870}
+#backdrop{background-size:cover;background-position:center;filter:blur(12px) brightness(.35);transform:scale(1.1)}
+#saveStatus{position:absolute;right:26px;bottom:27px;z-index:5;font-size:11px;letter-spacing:1px;color:#d9e6d1;pointer-events:none;text-shadow:0 1px 4px #123747}
+#saveStatus.failed{color:#ffbf9f;max-width:320px;text-align:right}
+.playing #saveStatus{bottom:5px;font-size:9px;opacity:.65}
+.campaign #party{gap:10px}
+.campaign .member{width:159px;height:67px}
+.campaign .portrait{width:59px;height:59px}
+.campaign .portrait canvas{width:65px;height:65px}
+.campaign .info{padding-left:8px;gap:5px 3px}
+.campaign .info b{font-size:15px}
+.member#h2{--element:#a7edb8}
+.member#h2 .portrait{background:radial-gradient(circle at 58% 20%,#e0f2c1,#6ca590 65%,#2a5e51)}
+.ep{height:3px;display:none;grid-column:1/3;background:#112c3ca6;border-radius:4px;overflow:hidden;margin-right:2px;margin-top:-2px}
+.ep i{height:100%;display:block;width:0;background:var(--element);transition:width .2s}
+.campaign .ep{display:block}
+.campaign .member>kbd{font-size:9px}
+#pathline{position:absolute;top:100px;left:27px;max-width:575px;line-height:20px;color:#f6eacb;font-size:10px;letter-spacing:.25px;text-shadow:0 1px 4px #163d47}
+#pathline:empty{display:none}
+#abilities{position:absolute;right:27px;bottom:22px;display:flex;gap:14px;pointer-events:auto}
+#abilities button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:63px;height:66px;border:1px solid #e9dbab96;border-radius:9px;background:linear-gradient(140deg,#3b6771e8,#1d4153ec);box-shadow:0 3px 14px #14394660,inset 0 0 0 4px #d9e9cc12}
+#abilities button svg{width:25px;height:25px}
+#abilities b{font-size:10px;font-weight:500;letter-spacing:2px}
+#abilities kbd{position:absolute;top:-9px;right:-4px;font-size:10px;background:#234953}
+#abilities button>span{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#193643ce;color:#e5e0c5;font-size:15px;font-weight:bold}
+#abilities button>span:empty{display:none}
+#abilities button.ready{border-color:#fff2af;box-shadow:0 0 16px #e7e5ad69,inset 0 0 0 4px #eff7c23b}
+#abilities #summon svg{transform:rotate(-16deg)}
+.touch.campaign .member{width:159px;height:69px}
+.touch.campaign .portrait{width:61px;height:61px}
+.touch.campaign .portrait canvas{width:67px;height:67px}
+.touch.campaign #party{gap:10px}
+.touch #abilities{right:55px;bottom:228px;gap:14px}
+.touch #abilities button{width:65px;height:65px;border-radius:50%;box-shadow:0 3px 14px #14394670,inset 0 0 0 4px #e4ebce16}
+.touch #abilities kbd{display:none}
+.touch #abilities b{font-size:10px}
+.touch.campaign #hint{max-width:490px}
+.panel.wide{width:875px;padding:24px 34px 27px}
+.panel.wide h2{margin-bottom:17px}
+#flow{margin-bottom:22px}
+.flowIntro{font-size:14px;line-height:1.8;margin:0 0 20px;color:#d6e4dc;text-align:center}
+.letter{text-align:center;font-size:14px;line-height:1.85;color:#cee0d6}
+.letter p{margin:17px 0}
+.letter .eyebrow{font-size:11px;letter-spacing:4px;color:#d3c796;margin-top:0}
+.letter blockquote{margin:18px 0;padding:0 10px;font-family:"STSong","SimSun",serif;font-size:21px;font-weight:500;letter-spacing:1px;line-height:1.8;color:#fff0c4}
+.letter .signature{margin-top:-10px;text-align:right;font-size:12px;padding-right:25px;color:#dfd9b7}
+.gearGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.gearCard{position:relative;text-align:center;background:linear-gradient(155deg,#3e626657,#14374470);border:1px solid #e7d49b5c;border-radius:10px;padding:14px 15px 15px;box-shadow:inset 0 1px 0 #d4e6cd21}
+.gearCard canvas{width:82px;height:82px;border-radius:50%;background:radial-gradient(ellipse,#9ecabb90,#294e5c70);border:1px solid #d9d1a86b}
+.gearCard h3{font-family:"STSong","SimSun",serif;font-size:20px;letter-spacing:3px;margin:7px 0 3px;color:#f9edc9}
+.gearCard h3 small{font:10px "Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--hero);margin-left:8px;display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--hero);border-radius:50%;vertical-align:3px}
+.gearCard p{font-size:12px;color:#d6e2d7;margin:0 0 15px;line-height:1.7}
+.gearCard p b{color:#ebd998;margin-left:4px}
+.gearCard p span{display:block;font-size:10px;color:#99b9b4}
+.slots{display:grid;gap:7px;text-align:left}
+.slots label{display:flex;gap:7px;align-items:center}
+.slots label>span{font-size:14px;color:#c8c9a6}
+.slots select{color:#f0ead0;background:#264a54;border:1px solid #a8b5a870;border-radius:5px;width:100%;font:13px "Microsoft YaHei",sans-serif;height:32px;padding:3px 8px;outline-color:#e8d99d;cursor:pointer}
+.slots option{background:#244754;color:#efe6c3}
+.gemDesc{font-size:10px;color:#bed3be;white-space:nowrap;margin-top:12px}
+.orderHint{font-size:11px;color:#b8ccbe;margin:16px 0 0;text-align:center;line-height:1.7}
+.campFoot{font-size:11px;color:#b5cbbd;margin:12px 0 0;text-align:center;line-height:1.75}
+.pickGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.pickGrid.two{grid-template-columns:repeat(2,1fr)}
+.pickCard{min-height:222px;padding:24px 14px 18px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;border:1px solid #d5c79773;border-radius:9px;background:linear-gradient(145deg,#4a676737,#173e4b70);box-shadow:inset 0 1px 0 #dfe8b51f;transition:transform .16s,border-color .16s}
+.pickCard:hover{transform:translateY(-3px);border-color:#fff1b4;background:linear-gradient(145deg,#66816b4a,#264b5870)}
+.pickCard>svg{width:48px;height:48px;color:var(--hero,#ecd799);filter:drop-shadow(0 1px 7px #e3d3883d);stroke-width:1.1}
+.pickCard>b{font-family:"STSong","SimSun",serif;font-size:22px;font-weight:500;letter-spacing:2px;color:#fff0c6}
+.pickCard>span{font-size:12px;line-height:1.8;color:#c6dacc;min-height:39px}
+.pickCard>em{font-size:11px;letter-spacing:2px;color:#ebdcaa;border-top:1px solid #bdc7a547;width:90%;padding-top:13px;font-style:normal;margin-top:auto}
+.pickGrid.two .pickCard{min-height:228px}
+.panel:has(.pickGrid.two){width:680px}
+.touch .panel.wide{width:900px}
+.touch .slots select{height:37px;font-size:14px}
+.touch .gearCard{padding-top:12px}
+.touch .gearCard canvas{width:72px;height:72px}
+.touch .panel.wide h2{margin-top:10px;margin-bottom:14px}
+.touch .flowIntro{margin-bottom:14px}
+.touch .primary{min-height:56px}
+#tutorialCard{position:absolute;left:28px;top:140px;width:346px;padding:17px 20px 16px;pointer-events:auto;border:1px solid #e7d49f99;border-radius:14px;background:linear-gradient(140deg,#133d4bf5,#193c43ed);box-shadow:0 8px 28px #08202d60;color:#fff2cb}
+.tutorialHeading{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#a9e6cb}
+#tutorialSteps{display:flex;list-style:none;padding:0;margin:12px 0 17px;gap:7px}#tutorialSteps li{flex:1;text-align:center;border-bottom:2px solid #8ba99a50;padding:5px 0;font-size:12px;color:#93aea8}#tutorialSteps .done{border-color:#a8d6b1;color:#bfdfc8}#tutorialSteps .current{border-color:#ffe7a5;color:#ffe7a5}
+#tutorialCard h3{margin:9px 0 12px;font-family:"STSong","SimSun",serif;font-size:23px;font-weight:500;letter-spacing:1px}
+#tutorialCard p{margin:8px 0;font-size:16px;line-height:1.65}#tutorialCard #tutorialReason{font-size:13px;color:#c1d8cf;line-height:1.7}
+.tutorialButtons{display:flex;gap:12px;margin-top:13px;flex-wrap:wrap}.tutorialButtons button{border:1px solid #c9d9bb55;background:#315953;border-radius:6px;padding:9px 12px;font-size:12px}.tutorialButtons #tutorialNext{background:#eee0ac;color:#254b4b;font-weight:bold}
+.tutorialFocus{outline:3px solid #fff2a9!important;outline-offset:4px;filter:drop-shadow(0 0 9px #ffec9470)}
+.touch #tutorialCard{top:132px;width:366px;padding:14px 19px}.touch #tutorialCard p{font-size:17px}.touch #tutorialCard #tutorialReason{font-size:14px}.touch .tutorialButtons button{font-size:14px;min-height:37px}.touch #tutorialSteps{margin:9px 0 11px}.touch #tutorialCard h3{margin-bottom:8px}
+#stage{transform-origin:center center}#map{background-image:var(--court)}#shoot.charged{border-color:#fff2a1;box-shadow:0 0 0 6px #fff0ab37,0 0 28px #fff09d70,inset 0 0 0 6px #eae8b520}#shoot::before{content:"";position:absolute;inset:-7px;border-radius:50%;padding:3px;background:conic-gradient(#fff1aa calc(var(--charge,0)*1turn),transparent 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.member.cooldown::before{content:attr(data-cool);position:absolute;right:8px;bottom:11px;min-width:20px;padding:2px 3px;z-index:2;border-radius:4px;background:#123749e8;color:#f0dfb3;font-size:11px;text-align:center}.member.cooldown .info{opacity:.79}#meter.ready{border-color:#ffe48e;box-shadow:0 0 18px #ffe88752,0 4px 18px #16373b7d}#mobile button:disabled{filter:saturate(.65)}.touch #fx{cursor:default}
+</style></head>
+<body><div id="backdrop"></div>
+<main id="stage">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0 15 9 24 12 15 15 12 24 9 15 0 12 9 9Z"/></symbol>
+<symbol id="bow" viewBox="0 0 32 32"><path d="M3 5Q13 6 20 12T27 29L3 5ZM5 27 27 5M19 6 27 5 26 13M3 22 10 22 10 29"/></symbol>
+<symbol id="roll" viewBox="0 0 32 32"><path d="M15 5 27 16 15 27 19 16ZM6 6 16 16 6 26 10 16Z"/></symbol>
+<symbol id="swap" viewBox="0 0 32 32"><path d="M4 12h24L20 4M28 20H4L12 28"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4Z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 22V2M6 10l6-8 6 8m-12 5 6 5 6-5"/></symbol>
+<symbol id="leaf" viewBox="0 0 32 32"><path d="M7 24C1 7 19 11 27 3q1 26-16 22M4 29 21 12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<canvas id="world" width="1600" height="900"></canvas>
+<canvas id="fx" width="1600" height="900"></canvas>
+<div id="hud" hidden>
+ <div id="party">
+  <button class="member" id="h0"><span class="portrait"><canvas id="face0"></canvas></span><span class="info"><b>澜歌</b><small>水</small><span class="hp"><i></i></span></span><kbd>1</kbd></button>
+  <button class="member" id="h1"><span class="portrait"><canvas id="face1"></canvas></span><span class="info"><b>莉缇娅</b><small>雷</small><span class="hp"><i></i></span></span><kbd>2</kbd></button>
+  <button class="member" id="h2"><span class="portrait"><canvas id="face2"></canvas></span><span class="info"><b>艾洛</b><small>风</small><span class="hp"><i></i></span></span><kbd>3</kbd></button>
+ </div>
+ <div id="wave"><span id="chapter">蒲公英风庭</span><div id="count"></div></div>
+ <div id="map"><canvas id="mini" width="320" height="160"></canvas></div>
+ <div id="banner"></div><div id="note"></div>
+ <div id="meter"><svg><use href="#arrow"/></svg><b id="arrows">0</b><span>留箭</span><i></i><strong>万箭归宗</strong><em id="energy"></em><div class="bar"><div></div></div></div>
+ <div id="hint"></div>
+ <aside id="tutorialCard" hidden aria-label="首关操作教学">
+  <div class="tutorialHeading"><span>弓手手记</span><b id="tutorialProgress">1 / 4</b></div>
+  <ol id="tutorialSteps" aria-label="教学进度"><li>挂水</li><li>回箭</li><li>战技</li><li>爆发</li></ol>
+  <h3 id="tutorialTitle"></h3>
+  <p id="tutorialAction" aria-live="polite"></p>
+  <p id="tutorialReason"></p>
+  <div class="tutorialButtons"><button id="tutorialRestart">重新练习</button><button id="tutorialSkip">跳过本次</button><button id="tutorialNext" hidden>开始实战</button></div>
+ </aside>
+ <div id="quick"><div><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 翻滚</div><div><kbd>左键</kbd> 点射 / 蓄力　<kbd>Q</kbd> 换人</div></div>
+ <div id="abilities">
+  <button id="skill" aria-label="元素战技"><kbd>E</kbd><svg><use href="#leaf"/></svg><b>战技</b><span></span></button>
+  <button id="burst" aria-label="元素爆发"><kbd>F</kbd><svg><use href="#star"/></svg><b>爆发</b><span></span></button>
+  <button id="summon" aria-label="灵鹿召唤"><kbd>R</kbd><svg><use href="#leaf"/></svg><b>灵鹿</b><span></span></button>
+ </div>
+ <div id="pathline"></div>
+ <div id="mobile">
+ <div id="stick"><div></div></div>
+ <button id="shoot" aria-label="射击"><svg><use href="#bow"/></svg></button>
+ <button id="dash" aria-label="翻滚"><svg><use href="#roll"/></svg><span></span></button>
+ <button id="change" aria-label="切换角色"><svg><use href="#swap"/></svg><span></span></button>
+ </div>
+</div>
+<section id="home">
+ <div id="motes"></div>
+ <div class="start">
+  <div class="crest"><i></i><svg viewBox="0 0 112 54"><g fill="currentColor" stroke="none">
+  <path d="M56 0 62 22 78 27 62 32 56 54 50 32 34 27 50 22ZM56 13 53 25 45 27 53 29 56 41 59 29 67 27 59 25Z" fill-rule="evenodd"/>
+  <path id="wing" d="M44 21C25 2 12 12 0 5 12 20 21 19 32 21L44 21ZM35 25C27 24 17 23 13 22Q22 32 35 25ZM42 31Q32 28 25 34 35 41 42 31Z"/><use href="#wing" transform="translate(112 0) scale(-1 1)"/></g></svg><i></i></div>
+  <h1>星露之森</h1>
+  <div class="latin">FOREST OF STARLIGHT</div>
+  <div class="chapter"><span></span><b>第十三条邮路</b><span></span></div>
+  <button id="play" class="primary"><svg><use href="#star"/></svg>开始冒险<svg><use href="#star"/></svg></button>
+  <button id="continue" class="soft" hidden>继续森鹿祭坛</button>
+  <div class="homeLinks"><button id="camp" class="soft">营地整备</button><button id="trial" class="soft">双弓试炼</button></div>
+  <div class="homeLinks guideLinks"><button id="guide" class="soft"><svg><use href="#book"/></svg>操作指南</button><button id="tutorialReplay" class="soft">重温教学</button></div>
+ </div>
+ <div class="version">第一章　/　MVP 0.3</div>
+ <div id="saveStatus"></div>
+</section>
+<div id="tools">
+ <button id="audio" class="circle" aria-label="音效" title="音效"><svg><use href="#volume"/></svg></button>
+ <button id="fullscreen" class="circle" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+ <button id="pause" class="circle" aria-label="暂停" title="暂停 Esc" hidden><svg><use href="#pauseicon"/></svg></button>
+</div>
+<section id="modal" hidden>
+ <div class="panel">
+ <div class="crest"><i></i><svg><use href="#star"/></svg><i></i></div>
+ <h2 id="modalTitle"></h2>
+ <div id="guideBody">
+  <div><b>移动与翻滚</b><span id="guideMove"></span></div>
+  <div><b>单键拉弓</b><span id="guideDraw"></span></div>
+  <div><b>换人收箭</b><span id="guideSwap"></span></div>
+  <div><b>水雷感电</b><span>用澜歌的水箭穿过敌人，再换莉缇娅，让回箭命中潮湿目标。</span></div>
+  <div><b>万箭归宗</b><span>累计收回 30 支主箭，自动释放三轮金色箭阵。</span></div>
+  <div><b>战技与爆发</b><span id="guideAbility">E 施放战技，F 释放满能量元素爆发，R 召唤已契约的灵鹿。</span></div>
+ </div>
+ <div id="results" hidden></div>
+ <div id="flow" hidden></div>
+ <div id="choices"><button id="resume" class="primary"></button><button id="restart" class="soft">重新挑战</button><button id="homeBtn" class="soft">返回标题</button></div>
+ </div>
+</section>
+<div id="loader"><svg><use href="#star"/></svg><span>正在进入风庭…</span></div>
+</main>
+<script>window.DATA={"water":"./assets/water-5982b7a8f42d.webp","volt":"./assets/volt-c502c7d5abd1.webp","wind":"./assets/wind-ab0c08e97f57.webp","deer":"./assets/deer-db0e1e2d1c6c.webp","mobs":"./assets/mobs-f43f19c6dac6.webp","court":"./assets/court-322ec6158d6a.webp","keyart":"./assets/keyart-4d1b8f5ddba7.webp"};</script>
+<script src="./app-7c86238e8303.js"></script></body></html>

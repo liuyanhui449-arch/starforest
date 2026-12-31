@@ -1,0 +1,40 @@
+星露之森 · MVP 新增透明动作素材
+
+使用内置 imagegen 生成，以已有角色原画和森鹿祭坛概念图为参考。
+wind.png 为1536×1024 RGBA；deer.png 为2172×724 RGBA。均已读取alpha通道，确认存在大面积全透明背景，角色主体有透明混合边缘。
+
+帧坐标为 [sx,sy,width,height]。每框含3像素余量。锚点 ax 以角色身体和足底中心估计，用于绘制时视觉对齐，ay=.995。左行时水平翻转时也翻转ax方向。
+
+wind
+order = ["idle","runA","runB","draw","full","release"]
+frames = [[97,22,346,461],[542,31,407,434],[1065,28,379,451],[83,541,362,444],[522,538,439,448],[1058,538,396,448]]
+ax = [.52,.54,.50,.49,.51,.49]
+ay = .995
+face = [177,40,193,193]
+baseHeight = 461
+所有姿势均面向右。建议使用同一缩放因子，动作自然高低变化，无需把每帧拉伸成相同高度。
+
+deer
+order = ["idle","warn","charge"]
+frames = [[98,32,542,631],[667,85,674,571],[1395,123,746,494]]
+ax = [.43,.57,.53]
+ay = .995
+baseHeight = 631
+所有姿势面向左。图集三列并非精确等分，需使用上述裁框。主体alpha大于35/255的实际边界分别为[101,35,536,625]、[670,88,668,565]、[1398,126,740,488]。裁框外仅有很淡的辉光边缘。待机高，低头前摇和冲刺低，保持同一缩放比例可以防止蓄势时身体膨大。
+
+艾洛原始提示词
+
+Use case: stylized-concept, production transparent sideview RPG sprites. Image 1 is the character model and visual style reference. Use ONLY the tiny CHIBI in the bottom right corner as the precise design and proportion guide. The deliverable is a game animation sprite sheet of this ONE chibi male elf archer entirely isolated on genuine transparent alpha, no background.
+Wide landscape 3:2 canvas, SIX completely separate small full-body chibi sprites in exactly three evenly spaced COLUMNS x two evenly spaced ROWS. Invisible layout grid. The six cell centers are x=16.7%, 50%, 83.3% and y=25%, 75% of canvas. All poses approximately same size and about 37% of the whole canvas height. Center every intact character in their square. Leave ample fully transparent space around AND BETWEEN all six figures. All sprites face screen RIGHT in three-quarter right view with face and both eyes clearly readable. Full feet and whole bow always visible. No element cropped.
+Exact order. TOP ROW left to right: (1) combat idle, standing with bow lowered in one hand on the right side, (2) running RIGHT long stride with front leg extended and cloak lifted, holding bow low, (3) running RIGHT passing pose with rear leg lifting off floor under hips. BOTTOM ROW left to right: (4) knees bent starting to draw the bow and lifting it, (5) full draw aiming horizontally RIGHT with hand by cheek and green arrow facing right, bow vertical, (6) immediately after release, bow held out, string straight, drawing hand swept back, no arrow visible. Distinct gestures, consistent cel shading and costume in every pose.
+Match original: handsome very cute male forest elf with huge glossy green eyes, short tousled silver gray hair, pointed ears, little dark green cape with ivory fur collar and leaf-shaped golden trim, ivory shirt, dark trousers, brown gold-edged boots, decorative emerald belt jewel, slim golden vine bow with green leaves. 2.1-heads-tall super deformed chibi. Fine linework, premium Japanese anime fantasy color design, detailed but readable. No bird or pet, no floating motifs, no particles, no effects, no action lines, no shadows on ground, no environment, no colored background, no checkerboard, no grid lines, no text or symbols, no extra sprites. All surrounding regions transparent.
+
+森之灵鹿原始提示词
+
+Use case: stylized-concept, production transparent sideview fantasy RPG boss sprite sheet. Image 1 is the creature model reference. Isolate only the elegant magical deer from the right of the reference, recreate it in a consistent slightly chibi game sprite style. THREE separate full-body poses of the SAME forest spirit deer side by side in a single horizontal row, exact three columns. Invisible cells. Wide 3:1 panoramic sprite atlas on genuine transparent alpha. Leave ample transparent space around and between every complete creature. No environment, floor, shadows, text, labels, grid, watermark, attack lines, rings or particles. No archer.
+Each creature faces LEFT in a left three-quarter side view with all four hooves and entire enormous antlers visible, never cropped. Its anatomy is a graceful white deer with short soft fur, little pointed white muzzle, turquoise eyes, golden branch antlers that spread high and sideways with green leaves and ivory flowers, flowing mint emerald green leaflike mane and tail, delicate gold armor leaf ornaments, large bright turquoise chest gemstone. ADD a distinct bundle of BLACK-PURPLE thorn vines around the back between shoulders and hips, one glowing violet knot on its back as a combat weak spot, clearly different from the golden armor, no gore. Consistent premium cute Japanese anime fantasy hand-painted cel shading, sharp fine line art, gold gleam, clear silhouette at small scale. 
+LEFT POSE: noble idle, upright neck and head, all hooves firmly planted; torso roughly parallel to bottom edge, profile facing left.
+CENTER POSE: preparing a charge, head lowered toward left and front knees slightly bent, rear hooves braced, antlers aimed diagonally leftward, muscles poised.
+RIGHT POSE: mid gallop charging left, lowered head and neck, one foreleg thrust forward and other tucked, hindlegs streaming backward to right, mane and leaf tail flowing right. No effects behind the gallop.
+Keep all three the same bodily size, the changing pose should change visible height naturally. Maintain detached complete figures. Each fully fits its column. Antler tips and tail must not touch neighboring creature. True transparent PNG background.
+

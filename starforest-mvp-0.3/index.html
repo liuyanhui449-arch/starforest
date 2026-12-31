@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>星露之森 · 第十三条邮路</title>
+<style>/*STYLE*/</style></head>
+<body><div id="backdrop"></div>
+<main id="stage">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0 15 9 24 12 15 15 12 24 9 15 0 12 9 9Z"/></symbol>
+<symbol id="bow" viewBox="0 0 32 32"><path d="M3 5Q13 6 20 12T27 29L3 5ZM5 27 27 5M19 6 27 5 26 13M3 22 10 22 10 29"/></symbol>
+<symbol id="roll" viewBox="0 0 32 32"><path d="M15 5 27 16 15 27 19 16ZM6 6 16 16 6 26 10 16Z"/></symbol>
+<symbol id="swap" viewBox="0 0 32 32"><path d="M4 12h24L20 4M28 20H4L12 28"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4Z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6M22 9l-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 22V2M6 10l6-8 6 8m-12 5 6 5 6-5"/></symbol>
+<symbol id="leaf" viewBox="0 0 32 32"><path d="M7 24C1 7 19 11 27 3q1 26-16 22M4 29 21 12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<canvas id="world" width="1600" height="900"></canvas>
+<canvas id="fx" width="1600" height="900"></canvas>
+<div id="hud" hidden>
+ <div id="party">
+  <button class="member" id="h0"><span class="portrait"><canvas id="face0"></canvas></span><span class="info"><b>澜歌</b><small>水</small><span class="hp"><i></i></span></span><kbd>1</kbd></button>
+  <button class="member" id="h1"><span class="portrait"><canvas id="face1"></canvas></span><span class="info"><b>莉缇娅</b><small>雷</small><span class="hp"><i></i></span></span><kbd>2</kbd></button>
+  <button class="member" id="h2"><span class="portrait"><canvas id="face2"></canvas></span><span class="info"><b>艾洛</b><small>风</small><span class="hp"><i></i></span></span><kbd>3</kbd></button>
+ </div>
+ <div id="wave"><span id="chapter">蒲公英风庭</span><div id="count"></div></div>
+ <div id="map"><canvas id="mini" width="320" height="160"></canvas></div>
+ <div id="banner"></div><div id="note"></div>
+ <div id="meter"><svg><use href="#arrow"/></svg><b id="arrows">0</b><span>留箭</span><i></i><strong>万箭归宗</strong><em id="energy"></em><div class="bar"><div></div></div></div>
+ <div id="hint"></div>
+ <aside id="tutorialCard" hidden aria-label="首关操作教学">
+  <div class="tutorialHeading"><span>弓手手记</span><b id="tutorialProgress">1 / 4</b></div>
+  <ol id="tutorialSteps" aria-label="教学进度"><li>挂水</li><li>回箭</li><li>战技</li><li>爆发</li></ol>
+  <h3 id="tutorialTitle"></h3>
+  <p id="tutorialAction" aria-live="polite"></p>
+  <p id="tutorialReason"></p>
+  <div class="tutorialButtons"><button id="tutorialRestart">重新练习</button><button id="tutorialSkip">跳过本次</button><button id="tutorialNext" hidden>开始实战</button></div>
+ </aside>
+ <div id="quick"><div><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 翻滚</div><div><kbd>左键</kbd> 点射 / 蓄力　<kbd>Q</kbd> 换人</div></div>
+ <div id="abilities">
+  <button id="skill" aria-label="元素战技"><kbd>E</kbd><svg><use href="#leaf"/></svg><b>战技</b><span></span></button>
+  <button id="burst" aria-label="元素爆发"><kbd>F</kbd><svg><use href="#star"/></svg><b>爆发</b><span></span></button>
+  <button id="summon" aria-label="灵鹿召唤"><kbd>R</kbd><svg><use href="#leaf"/></svg><b>灵鹿</b><span></span></button>
+ </div>
+ <div id="pathline"></div>
+ <div id="mobile">
+ <div id="stick"><div></div></div>
+ <button id="shoot" aria-label="射击"><svg><use href="#bow"/></svg></button>
+ <button id="dash" aria-label="翻滚"><svg><use href="#roll"/></svg><span></span></button>
+ <button id="change" aria-label="切换角色"><svg><use href="#swap"/></svg><span></span></button>
+ </div>
+</div>
+<section id="home">
+ <div id="motes"></div>
+ <div class="start">
+  <div class="crest"><i></i><svg viewBox="0 0 112 54"><g fill="currentColor" stroke="none">
+  <path d="M56 0 62 22 78 27 62 32 56 54 50 32 34 27 50 22ZM56 13 53 25 45 27 53 29 56 41 59 29 67 27 59 25Z" fill-rule="evenodd"/>
+  <path id="wing" d="M44 21C25 2 12 12 0 5 12 20 21 19 32 21L44 21ZM35 25C27 24 17 23 13 22Q22 32 35 25ZM42 31Q32 28 25 34 35 41 42 31Z"/><use href="#wing" transform="translate(112 0) scale(-1 1)"/></g></svg><i></i></div>
+  <h1>星露之森</h1>
+  <div class="latin">FOREST OF STARLIGHT</div>
+  <div class="chapter"><span></span><b>第十三条邮路</b><span></span></div>
+  <button id="play" class="primary"><svg><use href="#star"/></svg>开始冒险<svg><use href="#star"/></svg></button>
+  <button id="continue" class="soft" hidden>继续森鹿祭坛</button>
+  <div class="homeLinks"><button id="camp" class="soft">营地整备</button><button id="trial" class="soft">双弓试炼</button></div>
+  <div class="homeLinks guideLinks"><button id="guide" class="soft"><svg><use href="#book"/></svg>操作指南</button><button id="tutorialReplay" class="soft">重温教学</button></div>
+ </div>
+ <div class="version">第一章　/　MVP 0.3</div>
+ <div id="saveStatus"></div>
+</section>
+<div id="tools">
+ <button id="audio" class="circle" aria-label="音效" title="音效"><svg><use href="#volume"/></svg></button>
+ <button id="fullscreen" class="circle" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+ <button id="pause" class="circle" aria-label="暂停" title="暂停 Esc" hidden><svg><use href="#pauseicon"/></svg></button>
+</div>
+<section id="modal" hidden>
+ <div class="panel">
+ <div class="crest"><i></i><svg><use href="#star"/></svg><i></i></div>
+ <h2 id="modalTitle"></h2>
+ <div id="guideBody">
+  <div><b>移动与翻滚</b><span id="guideMove"></span></div>
+  <div><b>单键拉弓</b><span id="guideDraw"></span></div>
+  <div><b>换人收箭</b><span id="guideSwap"></span></div>
+  <div><b>水雷感电</b><span>用澜歌的水箭穿过敌人，再换莉缇娅，让回箭命中潮湿目标。</span></div>
+  <div><b>万箭归宗</b><span>累计收回 30 支主箭，自动释放三轮金色箭阵。</span></div>
+  <div><b>战技与爆发</b><span id="guideAbility">E 施放战技，F 释放满能量元素爆发，R 召唤已契约的灵鹿。</span></div>
+ </div>
+ <div id="results" hidden></div>
+ <div id="flow" hidden></div>
+ <div id="choices"><button id="resume" class="primary"></button><button id="restart" class="soft">重新挑战</button><button id="homeBtn" class="soft">返回标题</button></div>
+ </div>
+</section>
+<div id="loader"><svg><use href="#star"/></svg><span>正在进入风庭…</span></div>
+</main>
+<script>/*DATA*/</script>
+<script>/*CODE*/</script></body></html>

@@ -1,0 +1,148 @@
+星露之森 · V0.1 透明弓手图集
+
+内置 imagegen 基于原画第 02、01 张右下角的战斗小人生成。每张图集 1536 × 1024，RGBA 透明背景，六帧朝右。向左时以脚下锚点为原点水平镜像。图片中没有碰撞体与地面阴影。
+
+图集数据为 JSON。frames 每项为 [sx,sy,w,h]，相对于图集左上角。ax 和 ay 为相对每帧宽高的落脚锚点比例，fullBow 为满弓时弓把附近的出箭参考位置，face 为单独的头像取景框。为保留步态起伏，跑步第一帧建议取常态高度的 93%；镜头中人物总高以 10%～12% 屏高试调。
+
+{
+ "order": [
+  "idle",
+  "runA",
+  "runB",
+  "draw",
+  "full",
+  "release"
+ ],
+ "water": {
+  "frames": [
+   [
+    89,
+    29,
+    363,
+    434
+   ],
+   [
+    564,
+    37,
+    418,
+    401
+   ],
+   [
+    1084,
+    32,
+    390,
+    430
+   ],
+   [
+    66,
+    540,
+    370,
+    439
+   ],
+   [
+    540,
+    546,
+    413,
+    433
+   ],
+   [
+    1049,
+    543,
+    394,
+    436
+   ]
+  ],
+  "ax": [
+   0.56,
+   0.51,
+   0.49,
+   0.53,
+   0.51,
+   0.56
+  ],
+  "ay": 0.99,
+  "fullBow": [
+   0.81,
+   0.47
+  ],
+  "face": [
+   166,
+   42,
+   244,
+   244
+  ]
+ },
+ "volt": {
+  "frames": [
+   [
+    48,
+    11,
+    418,
+    469
+   ],
+   [
+    559,
+    31,
+    374,
+    435
+   ],
+   [
+    1079,
+    27,
+    356,
+    450
+   ],
+   [
+    39,
+    536,
+    408,
+    452
+   ],
+   [
+    544,
+    531,
+    435,
+    459
+   ],
+   [
+    1051,
+    534,
+    417,
+    460
+   ]
+  ],
+  "ax": [
+   0.56,
+   0.58,
+   0.58,
+   0.55,
+   0.51,
+   0.55
+  ],
+  "ay": 0.99,
+  "fullBow": [
+   0.84,
+   0.45
+  ],
+  "face": [
+   162,
+   12,
+   252,
+   252
+  ]
+ }
+}
+
+澜歌 · 素材 assets/water.png · 参考原画 02 · 提示词
+
+Use case: stylized-concept, production transparent sideview RPG sprites. Image 1 is the character model and visual style reference. Use ONLY the tiny CHIBI in the bottom right corner as the precise design and proportion guide. The deliverable is a game animation sprite sheet of this ONE chibi archer entirely isolated on genuine transparent alpha, no background of any kind.
+Layout: wide landscape 3:2 canvas, SIX completely separate small full-body chibi sprites in exactly three evenly spaced COLUMNS x two evenly spaced ROWS. Invisible layout grid. The six cell centers are x=16.7%, 50%, 83.3% and y=25%, 75% of canvas. All poses approximately same size and about 37% of the whole canvas height. Center every intact character in their square. Leave ample fully transparent space around AND BETWEEN all six figures. All sprites face screen RIGHT in three-quarter right view with face and both eyes clearly readable. Full feet and whole bow always visible. No element is cropped. 
+The same protagonist in six frames as follows. From left to right: TOP ROW (1) combat idle, standing with bow in one hand lowered at his right side, looking right, (2) running RIGHT long stride with front leg extended, holding bow low, (3) running RIGHT passing pose rear leg lifting off floor under hips. BOTTOM ROW (4) knees bent, starting to draw the bow, lifting it, (5) aiming toward the RIGHT horizontally at full draw with hand to cheek, notched arrow facing right, bow vertical in left hand at right of body, (6) just after release, bow still held out, string straight, drawing hand swept back, no arrow visible. Distinct gestures, consistent cel shading and costume in every pose.
+Match the model: elegant male sea prince with huge glossy aqua eyes, long tied navy ponytail with cyan tips and golden crescent hair crown, Chinese white and navy robes with gold and turquoise hems, little dark boots, blue and gold ocean recurve bow. Very cute 2.1-heads-tall super-deformed chibi. Excellent detailed yet clear anime coloring and crisp dark outlines readable at game scale. No floating motifs, no particles, no effects, no action lines, no shadows on ground, no environment, no colored background, no checkerboard, no grid lines, no text, no symbols, no extra sprites. All surrounding regions transparent.
+
+莉缇娅 · 素材 assets/volt.png · 参考原画 01 · 提示词
+
+Use case: stylized-concept, production transparent sideview RPG sprites. Image 1 is the character model and visual style reference. Use ONLY the tiny CHIBI in the bottom right corner as the precise design and proportion guide. The deliverable is a game animation sprite sheet of this ONE chibi archer entirely isolated on genuine transparent alpha, no background of any kind.
+Layout: wide landscape 3:2 canvas, SIX completely separate small full-body chibi sprites in exactly three evenly spaced COLUMNS x two evenly spaced ROWS. Invisible layout grid. The six cell centers are x=16.7%, 50%, 83.3% and y=25%, 75% of canvas. All poses approximately same size and about 37% of the whole canvas height. Center every intact character in their square. Leave ample fully transparent space around AND BETWEEN all six figures. All sprites face screen RIGHT in three-quarter right view with face and both eyes clearly readable. Full feet and whole bow always visible. No element is cropped. 
+The same protagonist in six frames as follows. From left to right: TOP ROW (1) combat idle, standing with bow in one hand lowered at her right side, looking right, (2) running RIGHT long stride with front leg extended, holding bow low, (3) running RIGHT passing pose rear leg lifting off floor under hips. BOTTOM ROW (4) knees bent, starting to draw the bow, lifting it, (5) aiming toward the RIGHT horizontally at full draw with hand to cheek, notched arrow facing right, bow vertical in left hand at right of body, (6) just after release, bow still held out, string straight, drawing hand swept back, no arrow visible. Distinct gestures, consistent cel shading and costume in every pose.
+Match the model: cheerful cat-eared female lightning archer with huge glossy violet eyes, cat ears, dark purple hair with lavender-tipped big curly twin ponytails, brass golden goggles on forehead, short dark purple and gold alchemist jacket with matching pleated skirt and white blouse, dark purple tights and little dark boots, fluffy purple cat tail, gold and violet lightning recurve bow. Very cute 2.1-heads-tall super-deformed chibi. Excellent detailed yet clear anime coloring and crisp dark outlines readable at game scale. No floating motifs, no particles, no effects, no action lines, no shadows on ground, no environment, no colored background, no checkerboard, no grid lines, no text, no symbols, no extra sprites. All surrounding regions transparent.

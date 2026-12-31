@@ -1,0 +1,79 @@
+{
+  "water": {
+    "file": "water-5982b7a8f42d.webp",
+    "mime": "image/webp",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2386979,
+    "bytes": 1631210,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "767130fbb4b234ee7f62682b0c3c657182b76731d3b23c7b194e04e0429a493e",
+    "sha256": "5982b7a8f42d4f48ad1c17ba9ad14e6af0705964c19cc3d9a9efd60aafa4c31b"
+  },
+  "volt": {
+    "file": "volt-c502c7d5abd1.webp",
+    "mime": "image/webp",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2464914,
+    "bytes": 1663314,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "c1c608b4d0134c458fa952bbadb154475ff52da106b72504173313f063102ccc",
+    "sha256": "c502c7d5abd1aaf9d9c2cdebeee21cec1bfcd19de8158af68183aed4cbd54be7"
+  },
+  "wind": {
+    "file": "wind-ab0c08e97f57.webp",
+    "mime": "image/webp",
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2306394,
+    "bytes": 1504692,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "e03580cc975e7ab12460d68988d0797bb3e7977573074a6b97e39583ba82db48",
+    "sha256": "ab0c08e97f572c0eaf78dfed42d578e5ca29759ca4ffbaedf8c896be3ebfd43b"
+  },
+  "deer": {
+    "file": "deer-db0e1e2d1c6c.webp",
+    "mime": "image/webp",
+    "width": 2172,
+    "height": 724,
+    "originalBytes": 2164652,
+    "bytes": 1386472,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "a3593155b7617cfae70adcaab79ed047accde5d66fa204380de5c2ce078218c8",
+    "sha256": "db0e1e2d1c6c7be5e6e398184a295483aa6a1969fc3f66a20a8b8d0559415b29"
+  },
+  "mobs": {
+    "file": "mobs-f43f19c6dac6.webp",
+    "mime": "image/webp",
+    "width": 1263,
+    "height": 1245,
+    "originalBytes": 1255190,
+    "bytes": 846176,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "37d5b4adb5dcc36634b74a1145e107836b1fc0a68527ca145855d5af86b771c0",
+    "sha256": "f43f19c6dac65626d183c78f78e031e1356515e7e42259664a272d035c7e3dc4"
+  },
+  "court": {
+    "file": "court-322ec6158d6a.webp",
+    "mime": "image/webp",
+    "width": 1774,
+    "height": 887,
+    "originalBytes": 2665804,
+    "bytes": 2032932,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "3890f7725d2adf2e535feb7faaae90172f005da148b3f32c4d36cabdd516458b",
+    "sha256": "322ec6158d6a3c4bf8fcb235bc495f2773f1348a9869558eae2e0da2b486ed26"
+  },
+  "keyart": {
+    "file": "keyart-4d1b8f5ddba7.webp",
+    "mime": "image/webp",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2649541,
+    "bytes": 1944360,
+    "decodedPixelsIdentical": true,
+    "originalSha256": "4f3100965ad5395eb50d99a28595a56971496c1042da9c5c6ef7fb874bc1bf94",
+    "sha256": "4d1b8f5ddba7ed30d970ca4ea17af599c9d27a6f7a0a92bf7d75f87e054ff1ab"
+  }
+}

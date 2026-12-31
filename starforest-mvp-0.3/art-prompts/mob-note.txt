@@ -1,0 +1,27 @@
+风庭试炼 · 敌人动作图集
+
+图片 work/play/assets/mobs.png（1263 × 1245，32bpp ARGB）
+生成工具 内置 imagegen，透明背景
+外形参考 outputs/04-蒲公英风庭-蒙德风关卡.png
+
+三行分别为角芽团、蘑菇法师、角芽领队。所有怪物可见正面，面向左方。列分别为待机、攻击前摇、冲锋或施法。坐标单位为原图像素，数组格式为 [sx,sy,w,h]。每帧覆盖 alpha > 20 的区域，额外留出 3 像素边缘。
+{
+  "bud": [[116,77,209,247],[515,104,220,218],[914,102,255,222]],
+  "mage": [[81,473,286,264],[485,423,268,313],[827,474,368,262]],
+  "chief": [[85,835,259,322],[494,870,267,284],[889,877,310,275]]
+}
+
+每行按待机帧高度确定同一缩放系数。建议脚底锚点横坐标占裁剪框宽度的比例为
+{
+  "bud": [0.48,0.48,0.405],
+  "mage": [0.44,0.45,0.73],
+  "chief": [0.47,0.49,0.38]
+}
+纵坐标为裁剪框底部向上 3 像素。对右方施法时，整张帧绕角色脚底锚点水平翻转。
+
+原始提示词
+
+Production in-game monster sprite sheet, one square PNG transparent alpha background. Use the supplied arena picture only to reference the design, costume, shapes and cel-shaded rendering of the orange flower bud creature and tiny red mushroom mage from this exact game. EXCLUDE the rest of the arena and all other people. Draw an aligned 3 by 3 sheet of exactly NINE separate, fully visible cutout 2D sprites. Each of the nine cells is a square, invisible (no grid lines), same size with at least 12% clear padding each side per cell, ample transparent gutters between. No scenery, no ground, no cast shadow or outline border, no lettering. Each sprite faces screen LEFT in a front three-quarter view with both eyes visible. Consistent full colors, clean dark warm outlines; sharp, polished, detailed cute cel-shaded chibi fantasy RPG illustration. Stable identity and scale across a row, with distinctly animated expressions and poses from one column to the next. Each row has the same foot baseline. No sprites touching or clipped.
+ROW 1: three animation frames of a tiny peach-cream round face with two dark eyes, emerging from bright orange and golden-yellow bud petals. Tiny white flower at the top. Green rosette leaves around the foot serve as feet. No limbs. Just like the flower bud in the reference. First pose idle, second pose crouches down squinting, third pose dashes left, leaning left fiercely, petals swept back.
+ROW 2: three frames of the same short adorable robed mushroom wizard with broad red-orange mushroom cap with little white markings and green leaf, cream face and two dark eyes, tiny brown shoes, small wooden staff with glowing amber flower tip on screen LEFT. First pose idle, second pose charging magic by raising its staff high, third pose lunging and pointing its staff to LEFT to cast.
+ROW 3: three frames of the orange flower-bud ELITE LEADER. Same face and orange flower body as row one, but larger and fiercer, wearing a beautiful clear gilded emerald leaf royal crown adorned by green jewels. Still has a rosette of green leaves as feet and no legs, no arms. First pose idle, second squashing down for a power charge with angry face, third dashing left with crown leaned left. NO extra objects, particles, scenery or visual effects. Strictly align as 3 rows with 3 sprites per row.

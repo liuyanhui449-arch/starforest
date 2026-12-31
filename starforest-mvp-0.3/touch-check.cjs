@@ -1,0 +1,43 @@
+const {chromium}=require('playwright');
+const {url,launch,screenshot}=require('./browser-test-env.cjs');
+function ok(v,m){if(!v)throw Error(m)}
+(async()=>{
+ const browser=await chromium.launch(launch);
+ const context=await browser.newContext({viewport:{width:915,height:412},isMobile:true,hasTouch:true,deviceScaleFactor:1.25});
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);
+ await page.waitForFunction(()=>window.__ready);
+ await page.locator('#play').tap();await page.locator('#resume').tap();
+ if(await page.locator('#tutorialSkip').isVisible())await page.locator('#tutorialSkip').tap();
+ const cdp=await context.newCDPSession(page);
+ await page.evaluate(()=>{window.touchlog=[];for(const name of ['pointerdown','pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>window.touchlog.push([name,e.target.id,e.pointerId]),true)});
+ async function center(id){const r=await page.locator(id).boundingBox();return {x:r.x+r.width/2,y:r.y+r.height/2}}
+ const stick=await center('#stick'),shoot=await center('#shoot');
+ const point=(id,p)=>({id,x:p.x,y:p.y,radiusX:5,radiusY:5,force:1});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(1,stick)]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(1,{x:stick.x+32,y:stick.y-12})]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(1,{x:stick.x+32,y:stick.y-12}),point(2,shoot)]});
+ const start=await page.evaluate(()=>({shots:window.__game.shots,x:window.__game.p.x}));
+ await page.waitForFunction(()=>window.__game.draw>.85);
+ const held=await page.evaluate(()=>({shots:window.__game.shots,x:window.__game.p.x}));
+ ok(held.shots===start.shots&&held.x>start.x+30,'simultaneous movement/charge failed');
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[point(2,shoot)]});
+ console.log('After partial release',await page.evaluate(()=>({draw:window.__game.draw,shots:window.__game.shots,events:window.touchlog})));
+ await page.waitForFunction(n=>window.__game.shots===n+1,start.shots);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await page.screenshot({path:screenshot('mobile-final.png')});
+ await page.locator('#change').tap();ok(await page.evaluate(()=>window.__game.hero===1),'touch swap failed');
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(2,shoot)]});
+ await page.waitForFunction(()=>window.__game.draw>.15);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+ ok(await page.evaluate(n=>window.__game.draw===-1&&window.__game.shots===n+1,start.shots),'touch cancel shot fired');
+ await page.locator('#pause').tap();
+ const t=await page.evaluate(()=>window.__game.elapsed);await page.waitForTimeout(250);
+ ok(await page.evaluate(t=>window.__game.elapsed===t,t),'mobile pause failed');
+ await page.locator('#resume').tap();
+ await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+ ok(await page.locator('#modalTitle').textContent()==='稍作休息','blur did not pause');
+ ok(!errors.length,errors.join('\n'));
+ console.log('MOBILE MULTITOUCH AND CANCELLATION PASSED');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
